@@ -1,0 +1,721 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#1A5276;--teal:#117A65;--amber:#B7950B;--slate:#566573;
+  --off:#F8F9FA;--pos:#1E8449;--neg:#922B21;
+  --card:#fff;--border:rgba(0,0,0,0.08);
+  --text:#111;--muted:#666;--bg:#F0F2F5;
+}
+
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);padding:0}
+
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* HERO */
+.hero{background:var(--navy);border-radius:16px;padding:36px 40px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.hero::after{content:'';position:absolute;bottom:-40px;right:80px;width:180px;height:180px;border-radius:50%;background:rgba(17,122,101,0.3)}
+.hero-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px}
+.hero-title{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;line-height:1.1;margin-bottom:8px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.65);max-width:560px;line-height:1.6;margin-bottom:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:1}
+.hstat{background:rgba(255,255,255,0.08);border-radius:10px;padding:16px 20px;border:1px solid rgba(255,255,255,0.1)}
+.hstat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:#fff}
+.hstat-lbl{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px}
+
+/* NAV TABS */
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:8px 18px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:var(--muted);transition:all 0.2s}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab:hover:not(.active){border-color:var(--navy);color:var(--navy)}
+
+/* SECTIONS */
+.section{display:none}
+.section.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:20px 24px;margin-bottom:16px}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--navy);margin-bottom:16px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* METRIC */
+.metric{background:#F8F9FA;border-radius:8px;padding:14px 16px;text-align:center}
+.metric-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--navy)}
+.metric-lbl{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* SEGMENT TABLE */
+.seg-table{width:100%;border-collapse:collapse;font-size:13px}
+.seg-table th{text-align:left;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding:8px 10px}
+.seg-table td{padding:10px 10px;border-bottom:1px solid rgba(0,0,0,0.04);vertical-align:top}
+.seg-table tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.pill-teal{background:#E8F5F2;color:#0F6E56}
+.pill-amber{background:#FEF9E7;color:#7D6608}
+.pill-navy{background:#EBF5FB;color:#1A5276}
+
+/* MODULE CARDS */
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mod-card{border-radius:10px;padding:18px;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s}
+.mod-card:hover{transform:translateY(-2px)}
+.mod-num{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;opacity:0.5;margin-bottom:6px}
+.mod-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px}
+.mod-desc{font-size:12px;line-height:1.5;opacity:0.75}
+.mod-1{background:#1A5276;color:#fff}
+.mod-2{background:#117A65;color:#fff}
+.mod-3{background:#1F618D;color:#fff}
+.mod-4{background:#148F77;color:#fff}
+.mod-5{background:#7D6608;color:#fff}
+.mod-6{background:#1A5276;color:#fff;opacity:0.85}
+
+/* ROADMAP */
+.phase-row{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--border)}
+.phase-row:last-child{border-bottom:none}
+.phase-label{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--navy)}
+.phase-period{font-size:11px;color:var(--muted);margin-top:2px}
+.phase-bar{height:8px;border-radius:4px;background:var(--navy);margin-bottom:6px;opacity:0.85}
+.phase-deliverables{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* TIER TABLE */
+.tier-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:12px}
+.tier-head{padding:10px 14px;font-weight:500;text-align:center;font-size:11px}
+.tier-free{background:#F8F9FA;color:var(--slate)}
+.tier-pro{background:#EBF5FB;color:var(--navy)}
+.tier-prem{background:#1A5276;color:#fff}
+.tier-feat{padding:10px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+.tier-val{padding:10px 14px;text-align:center;border-top:1px solid var(--border);color:var(--text)}
+.check{color:var(--pos);font-weight:700}
+.dash{color:#ccc}
+
+/* TECH STACK */
+.stack-layer{margin-bottom:10px}
+.stack-name{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.stack-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#EBF5FB;color:var(--navy);border-radius:6px;padding:4px 10px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500}
+
+/* PROGRAM GRID */
+.prog-cat{margin-bottom:16px}
+.prog-cat-name{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.prog-chips{display:flex;flex-wrap:wrap;gap:6px}
+.prog-chip{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:500}
+
+/* REVENUE VISUAL */
+.rev-stream{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.rev-stream:last-child{border-bottom:none}
+.rev-bar-wrap{flex:1;height:8px;background:#F0F2F5;border-radius:4px;overflow:hidden}
+.rev-bar{height:100%;border-radius:4px;background:var(--navy)}
+.rev-name{width:160px;font-size:13px;font-weight:500}
+.rev-note{width:130px;font-size:11px;color:var(--muted);text-align:right}
+
+/* COMPETITOR */
+.comp-row{display:grid;grid-template-columns:160px 1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;align-items:center}
+.comp-row:last-child{border-bottom:none}
+.comp-type{font-weight:500}
+.comp-weakness{color:var(--muted)}
+.comp-win{color:var(--pos);font-size:12px}
+
+/* HONEST ADVISOR */
+.honest-quote{background:#FEF9E7;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px;font-size:13px;color:#5D4037;font-style:italic;line-height:1.5}
+
+/* CHART WRAPPER */
+.chart-wrap{position:relative;width:100%;height:280px}
+
+/* CPP TABLE */
+.cpp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04)}
+.cpp-prog{width:160px;font-size:13px;font-weight:500}
+.cpp-bar-wrap{flex:1;height:6px;background:#F0F2F5;border-radius:3px;overflow:hidden}
+.cpp-bar{height:100%;border-radius:3px}
+.cpp-val{width:60px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;color:var(--navy)}
+
+/* SECURITY */
+.sec-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04);font-size:13px;align-items:start}
+.sec-badge{flex-shrink:0;width:52px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;text-align:center;font-family:'DM Mono',monospace}
+.sec-p1{background:#FCE4EC;color:#B71C1C}
+.sec-p2{background:#FFF3E0;color:#E65100}
+.sec-p3{background:#FFFDE7;color:#F57F17}
+.sec-p4{background:#E8F5E9;color:#1B5E20}
+
+.insight-box{background:#EBF5FB;border-radius:10px;padding:16px 20px;border-left:4px solid var(--navy);margin-bottom:10px}
+.insight-box p{font-size:13px;line-height:1.6;color:#1A5276}
+
+@media(max-width:700px){
+  .g2,.g3,.mod-grid,.comp-row{grid-template-columns:1fr}
+  .tier-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+  .hero-title{font-size:28px}
+  .phase-row{grid-template-columns:1fr}
+}
+</style>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">LoyaltyIQ · Research Dashboard · March 2026</div>
+  <div class="hero-title">All your rewards.<br>One honest advisor.</div>
+  <div class="hero-sub">An AI-powered rewards intelligence platform that tells you the truth about your points — including when they're not worth using.</div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-val">$1T+</div>
+      <div class="hstat-lbl">Global Loyalty Currency Value (outstanding + annual flow)</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">$300B/yr</div>
+      <div class="hstat-lbl">New reward points issued annually (est.)</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">R62M</div>
+      <div class="hstat-lbl">Projected ARR by Year 3</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('market')">Market</div>
+  <div class="tab" onclick="showTab('product')">Product</div>
+  <div class="tab" onclick="showTab('programs')">Programs</div>
+  <div class="tab" onclick="showTab('business')">Business</div>
+  <div class="tab" onclick="showTab('tech')">Tech</div>
+  <div class="tab" onclick="showTab('security')">Security</div>
+  <div class="tab" onclick="showTab('roadmap')">Roadmap</div>
+</div>
+
+<!-- ============ MARKET ============ -->
+<div class="section active" id="tab-market">
+  <div class="card">
+    <div class="card-title">Global Loyalty Currency Market — True Scale</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:#EBF5FB;border-radius:10px;padding:16px;border-top:3px solid #1A5276">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:4px">OUTSTANDING FLOAT</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:#1A5276">$700B+</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Airline miles alone (Georgetown/Stanford/MIT). Full cross-sector likely <strong>$1T+</strong> today.</div>
+      </div>
+      <div style="background:#E8F5F2;border-radius:10px;padding:16px;border-top:3px solid #117A65">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:4px">ANNUAL ISSUANCE</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:#117A65">$300B/yr</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">New reward points issued every year across all programs globally (est.).</div>
+      </div>
+      <div style="background:#FEF9E7;border-radius:10px;padding:16px;border-top:3px solid #B7950B">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:4px">PROGRAM ASSET VALUE</div>
+        <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:#7D6608">$200–300B</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Enterprise value of loyalty programs themselves (Avios, AAdvantage, etc.).</div>
+      </div>
+    </div>
+    <div class="insight-box" style="margin-bottom:10px">
+      <p>Research firms measuring "the loyalty market" typically capture only annual spend on program operations (~$15–25B). <strong>This understates true economic scale by 40–60×.</strong> The correct frame is the loyalty <em>currency system</em>: outstanding balances + annual flow + program asset values = <strong>$1T+ and defensibly conservative.</strong></p>
+    </div>
+    <div style="background:#F8F9FA;border-radius:8px;padding:14px 16px;font-size:12px;color:var(--muted);border-left:3px solid var(--amber)">
+      <strong style="color:var(--text)">The currency argument:</strong> When outstanding balances are accounted for, loyalty points may be the world's <strong>third-largest currency</strong> after the USD and Euro. (Loyalty Programs and the Currency Effect, point.me)
+    </div>
+    <div style="margin-top:16px"><canvas id="marketChart" style="height:200px"></canvas></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">SA Market Entry — Why South Africa First</div>
+      <div style="margin-bottom:12px;font-size:13px;color:var(--muted);line-height:1.6">SA consumers are among the world's most active loyalty participants. R180bn+ in annual rewards issued. Same structural problems as global market — complexity, opacity, breakage — but smaller, faster to validate.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:#EBF5FB;border-radius:8px;padding:12px;text-align:center">
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#1A5276">R180bn+</div>
+          <div style="font-size:11px;color:var(--muted)">SA rewards issued (annual)</div>
+        </div>
+        <div style="background:#EBF5FB;border-radius:8px;padding:12px;text-align:center">
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#1A5276">38%</div>
+          <div style="font-size:11px;color:var(--muted)">Points never redeemed (SA avg)</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">User Segments — South Africa</div>
+      <table class="seg-table">
+        <thead><tr><th>Segment</th><th>Size (SA)</th><th>Core Pain</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Multi-program holders</strong></td><td><span class="pill pill-navy">~2.1M</span></td><td>Too many programs to manage</td></tr>
+          <tr><td><strong>Credit card rewards</strong></td><td><span class="pill pill-navy">~1.4M</span></td><td>Don't know real card value</td></tr>
+          <tr><td><strong>Frequent travellers</strong></td><td><span class="pill pill-teal">~800K</span></td><td>Award booking complexity</td></tr>
+          <tr><td><strong>Retail loyalty members</strong></td><td><span class="pill pill-navy">~6M+</span></td><td>Miss bonus events constantly</td></tr>
+          <tr><td><strong>Points sceptics</strong></td><td><span class="pill pill-teal">~3M</span></td><td>Don't trust loyalty programs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Competitive Landscape</div>
+    <div class="comp-row" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted)"><div>Competitor</div><div>What They Do</div><div>Why LoyaltyIQ Wins</div></div>
+    <div class="comp-row"><div class="comp-type">Google / ChatGPT</div><div class="comp-weakness">General knowledge, no structured program data, no user context</div><div class="comp-win">Deep program catalogue + live portfolio context + active optimisation</div></div>
+    <div class="comp-row"><div class="comp-type">Points Blogs</div><div class="comp-weakness">Editorial, affiliate-driven, no personalisation</div><div class="comp-win">Personalised to your actual programs — will say "don't"</div></div>
+    <div class="comp-row"><div class="comp-type">Bank Apps</div><div class="comp-weakness">Single-program view, promotional not advisory</div><div class="comp-win">Cross-program view + honest cash comparison always visible</div></div>
+    <div class="comp-row"><div class="comp-type">Comparison Sites</div><div class="comp-weakness">Static tables, no AI, affiliate-ranked results</div><div class="comp-win">Dynamic valuations + conversational AI + real-time deals</div></div>
+    <div class="comp-row"><div class="comp-type">Loyalty Consultants</div><div class="comp-weakness">Expensive, manual, not scalable, not real-time</div><div class="comp-win">Always-on, always-current, fraction of the cost</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Honest Advisor Principle</div>
+    <div class="honest-quote">"Your FNB Gold card's annual fee of R2,400 is not justified by your current eBucks earn rate. Downgrade or cancel."</div>
+    <div class="honest-quote">"This Avios redemption to London costs 90,000 miles but carries R3,200 in surcharges. The cash fare is R4,100. The award is worth it — but only by R900."</div>
+    <div class="honest-quote">"You have 14,000 points expiring in 23 days. The best use is a Pick n Pay voucher — not the airline transfer, which would cost you value."</div>
+    <div class="insight-box" style="margin-top:12px"><p>Our durable advantage is not technology — it is <strong>trust</strong>. Any competitor can build a scraper. No competitor that monetises affiliate relationships aggressively can genuinely tell users to cancel cards. We can, and we will.</p></div>
+  </div>
+</div>
+
+<!-- ============ PRODUCT ============ -->
+<div class="section" id="tab-product">
+  <div class="card">
+    <div class="card-title">The Six Modules</div>
+    <div class="mod-grid">
+      <div class="mod-card mod-1">
+        <div class="mod-num">01</div>
+        <div class="mod-name">Program Expert</div>
+        <div class="mod-desc">Deep, structured knowledge of every program's real rules. Earning rates, tier benefits, expiry policies, hidden perks — not the marketing version.</div>
+      </div>
+      <div class="mod-card mod-2">
+        <div class="mod-num">02</div>
+        <div class="mod-name">Value Calculator</div>
+        <div class="mod-desc">The true cash value of any redemption. Surfaces fees, surcharges, and cash alternatives alongside every award cost.</div>
+      </div>
+      <div class="mod-card mod-3">
+        <div class="mod-num">03</div>
+        <div class="mod-name">Cross-Program Optimiser</div>
+        <div class="mod-desc">Graph-based engine finding the best path to any target reward across a user's entire card and program portfolio.</div>
+      </div>
+      <div class="mod-card mod-4">
+        <div class="mod-num">04</div>
+        <div class="mod-name">Deals Monitor</div>
+        <div class="mod-desc">Proactively tracks bonus events, transfer bonuses, expiry deadlines, and redemption sweet spots across all enrolled programs.</div>
+      </div>
+      <div class="mod-card mod-5">
+        <div class="mod-num">05</div>
+        <div class="mod-name">Honest Advisor</div>
+        <div class="mod-desc">Will actively tell users when a program isn't worth their time, a redemption loses value, or the cash price is better. Trust is the product.</div>
+      </div>
+      <div class="mod-card mod-6">
+        <div class="mod-num">06</div>
+        <div class="mod-name">Conversational AI</div>
+        <div class="mod-desc">Natural language chat interface with full program knowledge, user portfolio context, and live tool access. Feels like a knowledgeable friend.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Value Calculator — Example</div>
+      <div style="background:#F8F9FA;border-radius:8px;padding:16px;margin-bottom:12px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Query: "Use 50,000 Avios for return flight JNB-LHR"</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:13px">Award value</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--pos)">R14,200</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:13px">Cash alternative</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px">R18,900</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:13px">Fuel surcharges</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--amber)">−R2,100</span>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;justify-content:space-between">
+          <span style="font-size:13px;font-weight:600">Net advantage</span>
+          <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:var(--pos)">R2,600 ✓</span>
+        </div>
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-align:center">0.28 cpp · Award wins</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tier Access — Feature Matrix</div>
+      <div class="tier-grid">
+        <div class="tier-head tier-free" style="text-align:left;color:var(--slate)">Feature</div>
+        <div class="tier-head tier-free">Free</div>
+        <div class="tier-head tier-pro">Pro R149</div>
+        <div class="tier-head tier-prem">Premium R349</div>
+        <div class="tier-feat">AI Chat</div><div class="tier-val">10/mo</div><div class="tier-val">Unlimited</div><div class="tier-val" style="color:#fff;background:#1A5276">Unlimited</div>
+        <div class="tier-feat">Programs</div><div class="tier-val">10</div><div class="tier-val">All</div><div class="tier-val" style="color:#fff;background:#1A5276">All</div>
+        <div class="tier-feat">Deal Alerts</div><div class="tier-val">Weekly</div><div class="tier-val">Real-time</div><div class="tier-val" style="color:#fff;background:#1A5276">+ SMS</div>
+        <div class="tier-feat">Optimiser</div><div class="tier-val dash">Single</div><div class="tier-val check">Full</div><div class="tier-val" style="color:#9FE1CB;background:#1A5276">+Projections</div>
+        <div class="tier-feat">Fee Audit</div><div class="tier-val dash">—</div><div class="tier-val check">✓</div><div class="tier-val" style="color:#9FE1CB;background:#1A5276">✓</div>
+        <div class="tier-feat">Human Expert</div><div class="tier-val dash">—</div><div class="tier-val dash">—</div><div class="tier-val" style="color:#9FE1CB;background:#1A5276">Monthly</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROGRAMS ============ -->
+<div class="section" id="tab-programs">
+  <div class="card">
+    <div class="card-title">v1 Program Coverage — South Africa (20 Programs)</div>
+    <div class="prog-cat">
+      <div class="prog-cat-name">Credit Cards</div>
+      <div class="prog-chips">
+        <div class="prog-chip" style="border-left:3px solid #1A5276">Amex MR</div>
+        <div class="prog-chip" style="border-left:3px solid #1A5276">FNB eBucks</div>
+        <div class="prog-chip" style="border-left:3px solid #1A5276">Nedbank Greenbacks</div>
+        <div class="prog-chip" style="border-left:3px solid #1A5276">Discovery Bank Miles</div>
+        <div class="prog-chip" style="border-left:3px solid #1A5276">Standard Bank UCount</div>
+      </div>
+    </div>
+    <div class="prog-cat">
+      <div class="prog-cat-name">Airlines</div>
+      <div class="prog-chips">
+        <div class="prog-chip" style="border-left:3px solid #117A65">Comair Voyager / BA Avios</div>
+        <div class="prog-chip" style="border-left:3px solid #117A65">Ethiopian ShebaMiles</div>
+        <div class="prog-chip" style="border-left:3px solid #aaa">FlySafair (cash only)</div>
+      </div>
+    </div>
+    <div class="prog-cat">
+      <div class="prog-cat-name">Hotels</div>
+      <div class="prog-chips">
+        <div class="prog-chip" style="border-left:3px solid #B7950B">Marriott Bonvoy</div>
+        <div class="prog-chip" style="border-left:3px solid #B7950B">Hilton Honors</div>
+        <div class="prog-chip" style="border-left:3px solid #B7950B">Tsogo Sun Rewards</div>
+      </div>
+    </div>
+    <div class="prog-cat">
+      <div class="prog-cat-name">Retail / Coalition</div>
+      <div class="prog-chips">
+        <div class="prog-chip" style="border-left:3px solid #1F618D">Woolworths Rewards</div>
+        <div class="prog-chip" style="border-left:3px solid #1F618D">Checkers Xtra Savings</div>
+        <div class="prog-chip" style="border-left:3px solid #1F618D">Pick n Pay Smart Shopper</div>
+        <div class="prog-chip" style="border-left:3px solid #1F618D">Clicks ClubCard</div>
+      </div>
+    </div>
+    <div class="prog-cat">
+      <div class="prog-cat-name">Fuel</div>
+      <div class="prog-chips">
+        <div class="prog-chip" style="border-left:3px solid #922B21">Engen Pleasuredrive</div>
+        <div class="prog-chip" style="border-left:3px solid #922B21">Shell ClubSmart</div>
+        <div class="prog-chip" style="border-left:3px solid #922B21">BP Rewards</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Sample CPP Baselines</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Cents per point — illustrative baselines</div>
+      <div id="cppRows"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">v2 Expansion Markets</div>
+      <div style="margin-bottom:16px">
+        <div style="font-weight:500;font-size:14px;margin-bottom:8px">🇬🇧 United Kingdom</div>
+        <div class="prog-chips">
+          <div class="prog-chip">Avios (BA/Iberia)</div>
+          <div class="prog-chip">Nectar</div>
+          <div class="prog-chip">Tesco Clubcard</div>
+          <div class="prog-chip">Virgin Red</div>
+          <div class="prog-chip">Amex UK</div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="font-weight:500;font-size:14px;margin-bottom:8px">🇳🇴 Scandinavia</div>
+        <div class="prog-chips">
+          <div class="prog-chip">SAS EuroBonus</div>
+          <div class="prog-chip">Norwegian Reward</div>
+          <div class="prog-chip">Coop MedMer</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:500;font-size:14px;margin-bottom:8px">🌍 Global (Day 1)</div>
+        <div class="prog-chips">
+          <div class="prog-chip">Marriott Bonvoy</div>
+          <div class="prog-chip">Hilton Honors</div>
+          <div class="prog-chip">World of Hyatt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BUSINESS ============ -->
+<div class="section" id="tab-business">
+  <div class="g3">
+    <div class="metric"><div class="metric-val">R160K</div><div class="metric-lbl">Est. MRR · Year 1</div></div>
+    <div class="metric"><div class="metric-val">R951K</div><div class="metric-lbl">Est. MRR · Year 2</div></div>
+    <div class="metric"><div class="metric-val">R4.09M</div><div class="metric-lbl">Est. MRR · Year 3</div></div>
+  </div>
+
+  <div class="g2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-title">Revenue Streams</div>
+      <div id="revStreams"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">User Growth Projection</div>
+      <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Unit Economics</div>
+    <div class="chart-wrap" style="height:220px"><canvas id="unitChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Affiliate Ethics — Non-Negotiable Rules</div>
+    <div class="g2">
+      <div>
+        <div class="insight-box"><p>Every recommendation where LoyaltyIQ earns a referral fee carries a visible 'Referral' label — no exceptions.</p></div>
+        <div class="insight-box"><p>The AI model does not know which programs carry affiliate relationships — commercial data is outside the model's context.</p></div>
+      </div>
+      <div>
+        <div class="insight-box"><p>Affiliate relationships reviewed annually against user outcome data — programs that underdeliver are delisted regardless of fee offered.</p></div>
+        <div class="insight-box"><p>Individual user data (identified or pseudonymous) will never be sold to loyalty programs or third parties.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TECH ============ -->
+<div class="section" id="tab-tech">
+  <div class="card">
+    <div class="card-title">System Architecture Layers</div>
+    <div id="archLayers"></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Technology Stack</div>
+      <div class="stack-layer"><div class="stack-name">AI / Intelligence</div><div class="stack-chips"><div class="chip">Claude (Anthropic)</div><div class="chip">RAG</div><div class="chip">Dijkstra Optimiser</div></div></div>
+      <div class="stack-layer"><div class="stack-name">Frontend</div><div class="stack-chips"><div class="chip">React</div><div class="chip">React Native</div><div class="chip">Streaming Chat API</div></div></div>
+      <div class="stack-layer"><div class="stack-name">Backend</div><div class="stack-chips"><div class="chip">Node.js</div><div class="chip">Playwright</div><div class="chip">BeautifulSoup</div><div class="chip">Kong Gateway</div></div></div>
+      <div class="stack-layer"><div class="stack-name">Databases</div><div class="stack-chips"><div class="chip">PostgreSQL</div><div class="chip">MongoDB</div><div class="chip">TimescaleDB</div><div class="chip">Redis</div></div></div>
+      <div class="stack-layer"><div class="stack-name">Infrastructure</div><div class="stack-chips"><div class="chip">Kubernetes GKE</div><div class="chip">Cloudflare</div><div class="chip">Kafka</div><div class="chip">HashiCorp Vault</div></div></div>
+      <div class="stack-layer"><div class="stack-name">Notifications</div><div class="stack-chips"><div class="chip">Firebase FCM</div><div class="chip">SendGrid</div><div class="chip">Twilio SMS</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Data Ingestion Sources</div>
+      <table class="seg-table">
+        <thead><tr><th>Source</th><th>Coverage</th><th>Reliability</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Web Scraping</strong><br><span style="font-size:11px;color:var(--muted)">Playwright + BeautifulSoup</span></td><td>~90%</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td><strong>Email Parsing</strong><br><span style="font-size:11px;color:var(--muted)">OAuth read-only</span></td><td>Member offers</td><td><span class="pill pill-teal">High</span></td></tr>
+          <tr><td><strong>Official APIs</strong><br><span style="font-size:11px;color:var(--muted)">OAuth2 adapters</span></td><td>~15%</td><td><span class="pill pill-teal">Very High</span></td></tr>
+          <tr><td><strong>Partner Feeds</strong><br><span style="font-size:11px;color:var(--muted)">Direct relationships</span></td><td>Major programs</td><td><span class="pill pill-teal">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Performance Targets</div>
+    <div class="g3">
+      <div class="metric"><div class="metric-val">&lt;2s</div><div class="metric-lbl">Chat first token latency</div></div>
+      <div class="metric"><div class="metric-val">&lt;400ms</div><div class="metric-lbl">API response time (P95)</div></div>
+      <div class="metric"><div class="metric-val">99.9%</div><div class="metric-lbl">Uptime SLA</div></div>
+      <div class="metric"><div class="metric-val">&lt;6hr</div><div class="metric-lbl">Deal data freshness</div></div>
+      <div class="metric"><div class="metric-val">10K+</div><div class="metric-lbl">Concurrent chat sessions (Series A)</div></div>
+      <div class="metric"><div class="metric-val">500+</div><div class="metric-lbl">Programs at v1 launch (3 geo)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECURITY ============ -->
+<div class="section" id="tab-security">
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Data Classification</div>
+      <table class="seg-table">
+        <thead><tr><th>Class</th><th>Examples</th><th>Treatment</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill" style="background:#FCE4EC;color:#B71C1C">Class 1 — Critical</span></td><td>Email, OAuth tokens, card details</td><td>AES-256 + TLS 1.3. Access logged. Never in logs.</td></tr>
+          <tr><td><span class="pill pill-amber">Class 2 — Sensitive</span></td><td>Program balances, spend patterns, travel goals</td><td>Encrypted at rest. Anonymised in analytics.</td></tr>
+          <tr><td><span class="pill pill-navy">Class 3 — Operational</span></td><td>Program catalogue, deal data, valuations</td><td>Standard protection. No PII.</td></tr>
+          <tr><td><span class="pill pill-teal">Class 4 — Aggregated</span></td><td>Anonymous redemption benchmarks</td><td>No PII linkable. Used for product analytics.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Incident Severity SLAs</div>
+      <div class="sec-item"><div class="sec-badge sec-p1">P1</div><div><strong>Active breach / data exposed</strong><br><span style="color:var(--muted)">15-min ACK · 1-hour response · CEO + CTO notified</span></div></div>
+      <div class="sec-item"><div class="sec-badge sec-p2">P2</div><div><strong>Significant exposure risk</strong><br><span style="color:var(--muted)">1-hour ACK · 4-hour resolution target</span></div></div>
+      <div class="sec-item"><div class="sec-badge sec-p3">P3</div><div><strong>Degraded service / anomaly</strong><br><span style="color:var(--muted)">4-hour ACK · 24-hour resolution target</span></div></div>
+      <div class="sec-item"><div class="sec-badge sec-p4">P4</div><div><strong>Minor bug / cosmetic</strong><br><span style="color:var(--muted)">Next business day ACK · Sprint backlog</span></div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Regulatory Compliance</div>
+      <div class="insight-box"><p><strong>POPIA (v1 — South Africa)</strong> — Explicit consent at registration. 72-hour breach notification. Self-service access, correction, and deletion. Designated Information Officer appointed.</p></div>
+      <div class="insight-box"><p><strong>GDPR (v2 — UK expansion)</strong> — DPO appointed. Right to be forgotten. Full data portability (JSON/CSV). Granular consent per data use.</p></div>
+      <div class="insight-box"><p><strong>Financial Services</strong> — LoyaltyIQ provides information, not regulated financial advice. Disclaimer on all card recommendations. Affiliate disclosure required on all referral links.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Encryption Standards</div>
+      <table class="seg-table">
+        <thead><tr><th>Context</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td>Database at rest</td><td><span class="pill pill-navy">AES-256 TDE</span></td></tr>
+          <tr><td>Data in transit</td><td><span class="pill pill-teal">TLS 1.3 min</span></td></tr>
+          <tr><td>OAuth tokens</td><td><span class="pill pill-navy">AES-256 + Vault</span></td></tr>
+          <tr><td>Backups</td><td><span class="pill pill-navy">AES-256 pre-write</span></td></tr>
+          <tr><td>Email content</td><td><span class="pill pill-teal">In-memory only</span></td></tr>
+          <tr><td>Passwords</td><td><span class="pill pill-navy">bcrypt (factor 12)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ROADMAP ============ -->
+<div class="section" id="tab-roadmap">
+  <div class="card">
+    <div class="card-title">Delivery Roadmap</div>
+    <div id="roadmapRows"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Immediate Priorities — Next 60 Days</div>
+    <div class="g2">
+      <div>
+        <div class="insight-box"><p>Finalise architecture decisions: cloud provider, LLM API selection, scraper legal review</p></div>
+        <div class="insight-box"><p>Build and QA first 20 program catalogue entries — South Africa focus</p></div>
+        <div class="insight-box"><p>Develop valuation engine v1 with CPP baselines for all 20 programs</p></div>
+      </div>
+      <div>
+        <div class="insight-box"><p>Complete internal admin UI for catalogue management</p></div>
+        <div class="insight-box"><p>Begin design sprints for onboarding flow and dashboard</p></div>
+        <div class="insight-box"><p>Legal review: affiliate disclosure template, financial advice disclaimer, POPIA checklist</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Open Team Alignment Questions</div>
+    <table class="seg-table">
+      <thead><tr><th>Question</th><th>Options</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Geography for v1?</strong></td><td>SA only vs SA + Avios (global)</td><td><span class="pill pill-navy">Product</span></td></tr>
+        <tr><td><strong>Onboarding depth?</strong></td><td>Full profile upfront vs progressive discovery</td><td><span class="pill pill-teal">Product + Design</span></td></tr>
+        <tr><td><strong>Data freshness model?</strong></td><td>Scraping + email vs curated DB vs hybrid</td><td><span class="pill pill-navy">Engineering</span></td></tr>
+        <tr><td><strong>AI model choice?</strong></td><td>Claude primary vs GPT-4o vs fine-tuned OSS</td><td><span class="pill pill-navy">Engineering</span></td></tr>
+        <tr><td><strong>Subscription pricing?</strong></td><td>R99/149/349 vs R79/129/299</td><td><span class="pill pill-amber">Commercial</span></td></tr>
+        <tr><td><strong>Affiliate timing?</strong></td><td>Build relationships before or after launch?</td><td><span class="pill pill-amber">Commercial</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+var chartInstances = {};
+
+function initCharts(){
+  if(!window.Chart) return setTimeout(initCharts, 100);
+
+  if(!chartInstances.market){
+    chartInstances.market = new Chart(document.getElementById('marketChart'),{
+      type:'bar',
+      data:{
+        labels:['Outstanding Float\n(airlines alone)','Outstanding Float\n(all sectors est.)','Annual Issuance','Program Asset Value','Total Economic Value\n(conservative est.)'],
+        datasets:[{label:'USD Billions',data:[700,1000,300,250,1550],backgroundColor:['#1A5276','#1F618D','#117A65','#B7950B','#148F77']}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return '$'+c.raw+'B'}}}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{callback:function(v){return '$'+v+'B'},font:{size:10}}}}}
+    });
+  }
+
+  var growthEl = document.getElementById('growthChart');
+  if(growthEl && !chartInstances.growth){
+    chartInstances.growth = new Chart(growthEl,{
+      type:'line',
+      data:{
+        labels:['Year 1','Year 2','Year 3'],
+        datasets:[
+          {label:'Free',data:[12000,45000,120000],borderColor:'#566573',backgroundColor:'rgba(86,101,115,0.1)',fill:true,tension:0.4},
+          {label:'Pro',data:[800,4500,18000],borderColor:'#1A5276',backgroundColor:'rgba(26,82,118,0.15)',fill:true,tension:0.4},
+          {label:'Premium',data:[120,800,4000],borderColor:'#117A65',backgroundColor:'rgba(17,122,101,0.15)',fill:true,tension:0.4}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{font:{size:11}}}},scales:{y:{ticks:{callback:v=>v>=1000?(v/1000)+'K':v,font:{size:10}}},x:{ticks:{font:{size:11}}}}}
+    });
+  }
+
+  var unitEl = document.getElementById('unitChart');
+  if(unitEl && !chartInstances.unit){
+    chartInstances.unit = new Chart(unitEl,{
+      type:'bar',
+      data:{
+        labels:['Year 1','Year 2','Year 3'],
+        datasets:[
+          {label:'Subscription ARR',data:[1930000,11400000,49100000],backgroundColor:'#1A5276'},
+          {label:'Affiliate ARR',data:[170000,2800000,12900000],backgroundColor:'#117A65'}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{font:{size:11}}}},scales:{x:{stacked:true,ticks:{font:{size:11}}},y:{stacked:true,ticks:{callback:v=>'R'+(v/1000000).toFixed(1)+'M',font:{size:10}}}}}
+    });
+  }
+}
+
+var cppData=[
+  {prog:'Amex MR',cpp:0.28,max:0.4},
+  {prog:'FNB eBucks',cpp:0.22,max:0.4},
+  {prog:'BA Avios',cpp:0.31,max:0.4},
+  {prog:'Marriott Bonvoy',cpp:0.18,max:0.4},
+  {prog:'Hilton Honors',cpp:0.15,max:0.4},
+  {prog:'Voyager Miles',cpp:0.20,max:0.4},
+];
+var cppEl=document.getElementById('cppRows');
+cppData.forEach(function(d){
+  var pct=Math.round((d.cpp/d.max)*100);
+  var color=d.cpp>=0.25?'#117A65':d.cpp>=0.18?'#1A5276':'#B7950B';
+  cppEl.innerHTML+='<div class="cpp-row"><div class="cpp-prog">'+d.prog+'</div><div class="cpp-bar-wrap"><div class="cpp-bar" style="width:'+pct+'%;background:'+color+'"></div></div><div class="cpp-val">'+d.cpp.toFixed(2)+'cpp</div></div>';
+});
+
+var revData=[
+  {name:'Subscription (SaaS)',pct:70,note:'Primary'},
+  {name:'Affiliate / Referral',pct:20,note:'Disclosed'},
+  {name:'B2B Data Insights',pct:6,note:'Anon only'},
+  {name:'B2B White Label',pct:4,note:'Year 2+'},
+];
+var revEl=document.getElementById('revStreams');
+revData.forEach(function(d){
+  revEl.innerHTML+='<div class="rev-stream"><div class="rev-name">'+d.name+'</div><div class="rev-bar-wrap"><div class="rev-bar" style="width:'+d.pct+'%"></div></div><div class="rev-note">'+d.pct+'% · '+d.note+'</div></div>';
+});
+
+var phases=[
+  {label:'Phase 0',sub:'Months 1–2',title:'Foundation',w:20,items:'20 SA programs · Core data model · Valuation engine · Admin UI · CI/CD'},
+  {label:'Phase 1',sub:'Months 3–4',title:'MVP',w:30,items:'Chat interface · Value calculator · Deals feed · User profiles · Gmail parser'},
+  {label:'Phase 2',sub:'Months 5–7',title:'Growth',w:50,items:'Cross-program optimiser · Real-time alerts · Mobile app · Affiliate integration'},
+  {label:'Phase 3',sub:'Months 8–12',title:'Scale',w:70,items:'UK market launch · B2B white-label API · Advanced analytics · Premium tier'},
+  {label:'Phase 4',sub:'Year 2',title:'Platform',w:100,items:'Scandinavia · Open developer API · Program partner direct integrations'},
+];
+var rmEl=document.getElementById('roadmapRows');
+phases.forEach(function(p){
+  rmEl.innerHTML+='<div class="phase-row"><div><div class="phase-label">'+p.label+' — '+p.title+'</div><div class="phase-period">'+p.sub+'</div></div><div><div class="phase-bar" style="width:'+p.w+'%"></div><div class="phase-deliverables">'+p.items+'</div></div></div>';
+});
+
+var archData=[
+  {layer:'Ingestion',comps:'Scraper · Email Parser · API Connector · Feed Processor'},
+  {layer:'Processing',comps:'Data Normaliser · Valuation Engine · Deal Detector · Expiry Monitor'},
+  {layer:'Intelligence',comps:'LLM Orchestrator (Claude) · Cross-Program Optimiser · Profile Analyser'},
+  {layer:'API Gateway',comps:'Auth · Rate Limiting · Routing · Logging (JWT)'},
+  {layer:'Presentation',comps:'React Dashboard · React Native App · Streaming Chat'},
+  {layer:'Notifications',comps:'Alert Engine · SendGrid Email · Firebase FCM · Twilio SMS'},
+];
+var archEl=document.getElementById('archLayers');
+var colors=['#1A5276','#1F618D','#117A65','#148F77','#7D6608','#566573'];
+archData.forEach(function(a,i){
+  archEl.innerHTML+='<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="width:110px;font-size:12px;font-weight:600;color:'+colors[i]+'">'+a.layer+'</div><div style="font-size:12px;color:var(--muted);line-height:1.5">'+a.comps+'</div></div>';
+});
+
+initCharts();
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click',function(){setTimeout(initCharts,50)});
+});
+</script>
